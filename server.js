@@ -12,10 +12,21 @@ const app = express();
 app.use(express.json());
 
 app.post("/leave", async (req, res) => {
-  const { note } = req.body;
+  let { note } = req.body;
+
+  // Logic to extract the string regardless of input format
+  if (typeof note === 'object' && note !== null) {
+    note = note.note; // Use the value of the 'note' key
+  }
+
+  // Ensure note is a string or fallback to default
+  const finalNote = (typeof note === 'string' && note.trim() !== "")
+    ? note
+    : "[DEPARTURE]";
+
   try {
     const entry = await prisma.departure.create({
-      data: { note: note || "[DEPARTURE]" },
+      data: { note: finalNote },
     });
     console.log(`Logged Departure: ${entry.id}`);
     res.json({ status: "Success", entry });
@@ -38,10 +49,22 @@ app.get("/leave-history", async (req, res) => {
 
 
 app.post("/arrival", async (req, res) => {
-  const { note } = req.body;
+  let { note } = req.body;
+
+  // Logic to extract the string regardless of input format
+  if (typeof note === 'object' && note !== null) {
+    note = note.note; // Use the value of the 'note' key
+    console.log(`Note: ${note}`);
+  }
+
+  // Ensure note is a string or fallback to default
+  const finalNote = (typeof note === 'string' && note.trim() !== "")
+    ? note
+    : "[ARRIVAL]";
+
   try {
     const entry = await prisma.arrival.create({
-      data: { note: note || "[ARRIVAL]" },
+      data: { note: finalNote },
     });
     console.log(`Logged Arrival: ${entry.id}`);
     res.json({ status: "Success", entry });
