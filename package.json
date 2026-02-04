@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "ngrok": "ngrok http 3000",
+    "start": "npm run dev && npm run ngrok"
   },
   "type": "module",
   "keywords": [],
@@ -14,7 +16,11 @@
     "@prisma/adapter-pg": "^7.3.0",
     "@prisma/client": "^7.3.0",
     "body-parser": "^2.2.2",
+    "boxen": "^8.0.1",
+    "chalk": "^5.6.2",
+    "cli-boxes": "^4.0.1",
     "express": "^5.2.1",
+    "morgan": "^1.10.1",
     "pg": "^8.18.0"
   },
   "devDependencies": {
